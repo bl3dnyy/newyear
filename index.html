@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>До Нового 2027 года</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #17452f, #07150f 75%);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.container { width: 95%; max-width: 650px; padding: 25px; }
+
+h1 { font-size: 32px; margin-bottom: 12px; }
+
+.subtitle { color: #b9d9c5; margin-bottom: 35px; }
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.unit {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 15px;
+    padding: 20px 5px;
+}
+
+.number { font-size: 35px; font-weight: bold; }
+.label { font-size: 11px; color: #b9d9c5; margin-top: 8px; }
+
+.footer { margin-top: 35px; color: #8bb69b; font-size: 13px; }
+
+@media(max-width: 400px) {
+    .number { font-size: 25px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🎄 До Нового 2027 года 🎄</h1>
+    <div class="subtitle">Время чудес всё ближе...</div>
+
+    <div class="timer">
+        <div class="unit"><div class="number" id="days">00</div><div class="label">ДНЕЙ</div></div>
+        <div class="unit"><div class="number" id="hours">00</div><div class="label">ЧАСОВ</div></div>
+        <div class="unit"><div class="number" id="minutes">00</div><div class="label">МИНУТ</div></div>
+        <div class="unit"><div class="number" id="seconds">00</div><div class="label">СЕКУНД</div></div>
+    </div>
+
+    <div class="footer">✨ Скоро наступит новая глава ✨</div>
+</div>
+
+<script>
+const target = new Date("2027-01-01T00:00:00+02:00").getTime();
+
+function updateTimer() {
+    const now = Date.now();
+    const distance = target - now;
+
+    if (distance <= 0) {
+        document.querySelector(".container").innerHTML =
+            "<h1>🎉 С НОВЫМ 2027 ГОДОМ! 🎉</h1><p>Пусть этот год принесёт счастье!</p>";
+        return;
+    }
+
+    document.getElementById("days").textContent =
+        Math.floor(distance / 86400000);
+
+    document.getElementById("hours").textContent =
+        String(Math.floor(distance / 3600000) % 24).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(Math.floor(distance / 60000) % 60).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(Math.floor(distance / 1000) % 60).padStart(2, "0");
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
